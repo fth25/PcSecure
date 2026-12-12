@@ -1,0 +1,47 @@
+{
+  "name": "pcsecure-hardware-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:admin": "powershell -NoProfile -Command \"Start-Process -Verb RunAs -FilePath (Join-Path $PWD 'node_modules\\electron\\dist\\electron.exe') -ArgumentList '.' -WorkingDirectory $PWD\"",
+    "test": "node --test",
+    "package:win": "node -e \"const v = Number(process.versions.node.split('.')[0]); if (v < 20 || v > 24) { console.error('Windows paketleme icin Node.js 20-24 kullanin.'); process.exit(1); }\" && electron-packager . PCSecure --platform=win32 --arch=x64 --out=release --icon=assets\\pcsecure.ico --win32metadata.requested-execution-level=requireAdministrator --ignore=\"^/(native|test|Dockerfile|README\\.md|\\.dockerignore|\\.gitignore)(/|$)\"",
+    "setup:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "systeminformation": "^5.27.11"
+  },
+  "build": {
+    "appId": "com.pcsecure.hardwaremonitor",
+    "productName": "PCSecure",
+    "asar": false,
+    "files": [
+      "frontend/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/pcsecure.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/pcsecure.ico",
+      "uninstallerIcon": "assets/pcsecure.ico",
+      "artifactName": "PCSecure-Setup-${version}.${ext}"
+    }
+  }
+}

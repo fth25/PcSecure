@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141414">
+    <title>PCSecure Donanım İzleyicisi</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">P</span><div><strong>PCSecure</strong><small>DONANIM İZLEYİCİSİ</small></div></div>
+        <div class="status"><span class="live-dot"></span> YEREL SİSTEM</div>
+      </header>
+
+      <section class="summary">
+        <div><p class="eyebrow">SİSTEM ÖZETİ</p><h1>Donanımını tek bakışta görüntüle.</h1><p class="subheading">Bu bilgisayarın bileşenlerinin güncel özeti.</p></div>
+        <div class="summary-actions">
+          <button class="report-button" data-report-format="html" type="button"><span aria-hidden="true">↓</span> HTML raporu</button>
+          <button class="report-button report-json" data-report-format="json" type="button">JSON verisi</button>
+          <button id="refresh" class="refresh-button" type="button"><span class="refresh-icon" aria-hidden="true">↻</span> Yenile</button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Uygulama bölümleri">
+        <p class="nav-group-label">DONANIM</p>
+        <button class="tab active" data-tab="cpu" type="button" aria-current="page"><span class="tab-index">01</span><span>İşlemci</span></button>
+        <button class="tab" data-tab="mainboard" type="button"><span class="tab-index">02</span><span>Anakart</span></button>
+        <button class="tab" data-tab="memory" type="button"><span class="tab-index">03</span><span>Bellek</span></button>
+        <button class="tab" data-tab="graphics" type="button"><span class="tab-index">04</span><span>Ekran kartı</span></button>
+        <button class="tab" data-tab="storage" type="button"><span class="tab-index">05</span><span>Depolama</span></button>
+        <p class="nav-group-label">İZLEME</p>
+        <button class="tab" data-tab="activity" type="button"><span class="tab-index">06</span><span>Süreçler ve ağ</span></button>
+        <button class="tab" data-tab="live" type="button"><span class="tab-index">07</span><span>Canlı izleme</span></button>
+        <p class="nav-group-label">ARAÇLAR</p>
+        <button class="tab" data-tab="bench" type="button"><span class="tab-index">08</span><span>Performans testi</span></button>
+        <button class="tab" data-tab="about" type="button"><span class="tab-index">09</span><span>Hakkında</span></button>
+      </nav>
+
+      <section id="content" class="content" aria-live="polite">
+        <div class="loading"><span class="spinner"></span> Sistem bilgileri okunuyor…</div>
+      </section>
+      <footer><span>PCSecure Donanım İzleyicisi</span><span id="last-updated">Sisteme bağlanılıyor…</span></footer>
+    </main>
+    <script src="./gpu-scene.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
